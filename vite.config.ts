@@ -12,6 +12,8 @@ export default defineConfig({
   // Lets the Logo component know which files exist, without requesting missing ones.
   define: { __BRAND_FILES__: JSON.stringify(existsSync(brandDir) ? readdirSync(brandDir) : []) },
   // One script file, so that nothing has to be fetched later when the internet is gone.
-  build: { chunkSizeWarningLimit: 900, rolldownOptions: { output: { codeSplitting: false } } },
+  build: {
+    // Fonts travel inside the stylesheet, so they cannot be missing when the internet drops.
+    assetsInlineLimit: 32 * 1024, chunkSizeWarningLimit: 900, rolldownOptions: { output: { codeSplitting: false } } },
   test: { include: ['src/**/*.test.ts'] },
 });

@@ -52,7 +52,7 @@ function Stage({ location, demo }: { location: Location | string; demo?: number 
         {canPanel && !showPanel && <button type="button" onClick={() => (inline ? set({ panelOpen: true }) : setMobilePanel(true))} aria-label={t('pn.open')} className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-2 font-semibold text-brand-blue hover:bg-sky-tint"><SlidersHorizontal aria-hidden className="size-4" />{t('pn.demo')}</button>}
       </div>
       <div className="flex min-h-0 flex-1">
-        {desk || path === '/' ? <div className="min-w-0 flex-1 overflow-y-auto" key={path}>{path === '/meja' ? <Desk /> : path === '/rapat' ? <Board key={demo ?? 'free'} auto={demo === 4} /> : <RolePicker />}</div> : (
+        {desk ? <main className="min-w-0 flex-1 overflow-y-auto" key={path}>{path === '/meja' ? <Desk /> : <Board key={demo ?? 'free'} auto={demo === 4} />}</main> : path === '/' ? <div className="min-w-0 flex-1 overflow-y-auto"><RolePicker /></div> : (
           <div className={`flex min-w-0 flex-1 justify-center gap-3 xl:gap-6 ${wide ? 'p-4' : ''}`}>
             {path === '/nadia' ? <Frame main><main className="h-full"><NadiaPhone /></main></Frame> : <Frame main label={pair ? t('f.rinaPhone') : undefined}><PatientPhone location={location} /></Frame>}
             {pair && <><SyncLine /><Frame label={t('f.nadiaPhone')}><NadiaPhone /></Frame></>}
