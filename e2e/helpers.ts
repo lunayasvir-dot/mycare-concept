@@ -4,6 +4,7 @@ import { expect, type Page } from '@playwright/test';
 export function watch(page: Page) {
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('requestfailed', (r) => errors.push(r.url()));
   page.on('pageerror', (e) => errors.push(e.message));
   return () => expect(errors).toEqual([]);
 }
