@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-sans: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --color-brand-blue: #0066ac;
+  --color-app-blue: #0079ca;
+  --color-brand-green: #00a733;
+  --color-action-green: #00a651;
+  /* White text on #00A651 is 3.2:1, so buttons use this darker shade (4.8:1). */
+  --color-button-green: #00843f;
+  --color-green-text: #007a3d;
+  --color-emergency: #c93f3b;
+  --color-sky-tint: #e3f2fd;
+  --color-green-tint: #e6f6ed;
+  --color-amber: #e59a36;
+  --color-amber-tint: #fdf3e3;
+  --color-ink: #1f2933;
+  --color-soft: #52606d;
+  --color-line: #e5e7eb;
+  --color-paper: #f7fafc;
+  --shadow-card: 0 1px 2px rgb(31 41 51 / 0.04), 0 6px 18px rgb(31 41 51 / 0.05);
+  --shadow-frame: 0 24px 60px rgb(31 41 51 / 0.16);
+}
+
+@layer base {
+  html { font-size: 16px; color: var(--color-ink); background: #edf3f8; -webkit-text-size-adjust: 100%; }
+  html[data-large='true'] { font-size: 19px; }
+  html, body, #root { height: 100%; }
+  body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role='button'], label:has(input) { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-app-blue); outline-offset: 2px; }
+  .on-blue :focus-visible { outline-color: #fff; }
+  h1:focus { outline: none; }
+}
+
+@utility hairline { border: 1px solid var(--color-line); }
+
+/* The booklet: a paper page that folds lightly around its left edge. */
+.fold { transform-origin: left center; backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
