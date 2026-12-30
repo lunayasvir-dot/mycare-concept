@@ -59,7 +59,7 @@ export const common = {
   'r.changing': ['Ayu memindahkan berkas ke rumah sakit pilihan Anda.', 'Ayu is moving the file to the hospital you chose.'],
   'r.secondOpinion': ['Ayu menyiapkan berkas untuk pendapat kedua.', 'Ayu is preparing the file for a second opinion.'],
 
-  navHome: ['Beranda', 'Home'], navJourney: ['Perjalanan', 'Journey'], navVisits: ['Janji', 'Visits'], navHistory: ['Riwayat', 'Records'], navProfile: ['Profil', 'Profile'],
+  navHome: ['Beranda', 'Home'], navJourney: ['Perjalanan', 'Journey'], navVisits: ['Janji', 'Booking'], navHistory: ['Riwayat', 'History'], navProfile: ['Profil', 'Profile'],
   help: ['Bantuan', 'Help'], helpTitle: ['Apa yang Anda butuhkan?', 'What do you need?'],
   helpAyu: ['Kirim pesan ke Ayu', 'Message Ayu'], helpAyuBody: ['Navigator Anda, membalas pada jam kerja', 'Your navigator, replies in working hours'],
   helpAsk: ['Ajukan pertanyaan umum', 'Ask a general question'], helpAskBody: ['Tentang jadwal, alamat atau pendaftaran', 'About schedules, addresses or registration'],

@@ -1,9 +1,15 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/figtree';
+
+/* Inter inside the app, Poppins for the big headlines, as in the current MyCare. Latin only, to stay small. */
+@font-face { font-family: 'Inter Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('@fontsource/poppins/files/poppins-latin-600-normal.woff2') format('woff2'); }
 
 @theme {
-  --font-sans: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Poppins', 'Inter Variable', sans-serif;
   --color-brand-blue: #0066ac;
+  --color-tracker: #41aef9;
+  --color-tracker-tint: #d9eefe;
   --color-app-blue: #0079ca;
   --color-brand-green: #00a733;
   --color-action-green: #00a651;
@@ -18,8 +24,8 @@
   --color-ink: #1f2933;
   --color-soft: #52606d;
   --color-line: #e5e7eb;
-  --color-paper: #f7fafc;
-  --shadow-card: 0 1px 2px rgb(31 41 51 / 0.04), 0 6px 18px rgb(31 41 51 / 0.05);
+  --color-paper: #fafbfc;
+  --shadow-card: 0 2px 10px rgb(31 41 51 / 0.05);
   --shadow-frame: 0 24px 60px rgb(31 41 51 / 0.16);
 }
 

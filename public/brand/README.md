@@ -1,6 +1,7 @@
-Letakkan file logo asli di folder ini, tanpa diubah:
+Logo di folder ini dipotong apa adanya dari tangkapan layar MyCare di App Store, jadi ukurannya kecil.
+Kalau ada file asli yang lebih tajam, ganti dengan nama yang sama. File `.svg` dipakai lebih dulu daripada `.png`.
 
-- `mayapada-logo.svg` atau `mayapada-logo.png` (berwarna, dipakai di atas putih)
-- `mycare-logo-white.svg` atau `mycare-logo-white.png` (dipakai di header biru, opsional)
+- `mayapada-logo` (berwarna, hanya di atas putih)
+- `mycare-app` (ikon aplikasi, dipakai di header biru)
 
-Setelah menambah file, jalankan ulang `npm run dev` atau `npm run build`.
+Setelah mengganti file, jalankan ulang `npm run dev` atau `npm run build`.

@@ -23,10 +23,10 @@ npm run dev      # http://localhost:5173
 
 ## Logo
 
-Logo belum disertakan, jadi aplikasi menampilkan kotak abu-abu. Letakkan file asli di `public/brand/`, lalu jalankan ulang `npm run dev`:
+Logo di `public/brand/` dipotong apa adanya dari tangkapan layar MyCare di App Store, jadi resolusinya kecil (188 x 56 piksel). Untuk layar besar, ganti dengan file asli bernama sama, lalu jalankan ulang `npm run dev`. File `.svg` dipakai lebih dulu daripada `.png`.
 
-- `mayapada-logo.svg` atau `.png`
-- `mycare-logo-white.svg` atau `.png` (opsional, untuk header biru)
+- `mayapada-logo` (hanya di atas putih)
+- `mycare-app` (ikon aplikasi, dipakai di header biru)
 
 ## Deploy
 
@@ -53,6 +53,12 @@ Hasil build adalah situs statis. Di Vercel atau Netlify: hubungkan repositori, p
 | 9 | Siapa yang memperhatikan semua ini? |
 | 10 | Setelah selesai, lalu apa? |
 
+Alurnya mengikuti satu keluarga: Maya mencoba Kenal Dulu, bercerita kepada bibinya Rina, lalu kita ikut Rina sampai perawatannya selesai. Halaman awal juga membuka setiap bagian secara langsung.
+
+## Fitur MyCare yang dipertahankan
+
+Medical Check Up dengan pilihan rumah sakit, Cari Dokter, Buat Janji, Layanan Lain, Artikel dan Tips, Pantau Kesehatan, Hitung BMI, Poin Rewards, Panggilan Darurat, Riwayat, dan Profil. Tata letak, ikon dua warna, kartu, dan huruf mengikuti tangkapan layar aplikasi yang sekarang.
+
 ## Yang disimulasikan
 
 Tidak ada server, analitik, login, panggilan, pesan, pembayaran, unggahan, atau AI sungguhan. Balasan Ayu, draf AI, rapat dokter, dan persetujuan penjamin biaya adalah skrip. Jawaban hanya tersimpan di `localStorage` browser. Teks kesehatan adalah contoh dan harus disetujui dokter. Biaya selalu tertulis "Diisi Mayapada".
@@ -75,6 +81,10 @@ Semua layar membaca satu daftar kejadian (`src/core/clock.ts`). Hari, pemegang k
 - **Pembicaraan dengan dokter** adalah kejadian tersendiri di hari diagnosis dipastikan. Hasil baru terbuka setelahnya.
 - **Memilih jadwal lain** menggeser hari perawatan pertama ke tanggal yang dipilih.
 - **Bayar sendiri** melewati langkah persetujuan. Cara bayar dikunci setelah rencana biaya dilihat.
+- **Poin** hanya untuk layanan umum. Begitu Passport terbuka, poin pindah dari beranda ke Profil.
+- **Hitung BMI** hanya menampilkan angka, tanpa penilaian, dan tidak menyimpannya.
+- **Harga paket** tetap "Diisi Mayapada", karena harga di tangkapan layar berlaku sampai Desember 2024.
+- **Riwayat** menandai hasil sebagai tersimpan dan punya jalan untuk melaporkan hasil yang tidak muncul. Ini menjawab ulasan pengguna di App Store.
 - **Hari 0** adalah Senin, 4 Januari 2027. Kunjungan contoh tidak jatuh di hari Minggu.
 - **Siti** selesai di hari 180, karena brief tidak menentukan harinya. Maya memakai alur yang sama di Jakarta Selatan jika ia membuka Passport.
 - **Warna tombol** memakai `#00843F`. Teks putih di atas `#00A651` hanya 3,2:1, di bawah batas WCAG AA.

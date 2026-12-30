@@ -7,6 +7,7 @@ import { Pendamping } from '@/features/companion/Pendamping';
 import { Keluarga } from '@/features/family/Keluarga';
 import { Lanjut } from '@/features/followup/Lanjut';
 import { EmergencyBar, Home } from '@/features/home/Home';
+import { Bmi, HealthTracker, Points } from '@/features/health/Health';
 import { Kenal } from '@/features/learn/Kenal';
 import { WhyTrust } from '@/features/learn/WhyTrust';
 import { Berkas } from '@/features/passport/Berkas';
@@ -41,14 +42,14 @@ export function Frame({ children, label, main }: { children: ReactNode; label?: 
   );
 }
 
-const tabs = [['/app', House, 'navHome'], ['/app/perjalanan', RouteIcon, 'navJourney'], ['/app/janji', CalendarDays, 'navVisits'], ['/app/riwayat', FolderHeart, 'navHistory'], ['/app/profil', UserRound, 'navProfile']] as const;
+const tabs = [['/app', House, 'navHome'], ['/app/janji', CalendarDays, 'navVisits'], ['/app/perjalanan', RouteIcon, 'navJourney'], ['/app/riwayat', FolderHeart, 'navHistory'], ['/app/profil', UserRound, 'navProfile']] as const;
 
 function BottomNav() {
   const t = useT();
   return (
     <nav className="grid shrink-0 grid-cols-5 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:pb-2">{tabs.map(([to, I, k]) => (
-      <NavLink key={to} to={to} end={to === '/app'} className={({ isActive }) => `flex min-h-15 flex-col items-center justify-center gap-0.5 text-[0.8125rem] leading-tight ${isActive ? 'font-bold text-brand-blue' : 'font-medium text-soft'}`}>
-        {({ isActive }) => <><span className={`grid h-7 w-12 place-items-center rounded-full ${isActive ? 'bg-sky-tint' : ''}`}><I aria-hidden className="size-[1.375rem]" /></span>{t(k)}</>}
+      <NavLink key={to} to={to} end={to === '/app'} className={({ isActive }) => `my-1 flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl text-xs leading-tight tracking-tight ${isActive ? 'bg-sky-tint font-bold text-brand-blue' : 'font-medium text-soft'}`}>
+        {({ isActive }) => <><I aria-hidden className="size-6" fill={isActive ? 'currentColor' : 'none'} fillOpacity={0.22} />{t(k)}</>}
       </NavLink>))}</nav>
   );
 }
@@ -80,7 +81,8 @@ export function PatientPhone({ location }: { location: Location | string }) {
             <Route path="passport/:page?" element={<Passport />} /><Route path="berkas" element={<Berkas />} /><Route path="rapat-dokter" element={<PatientBoard />} /><Route path="pertanyaan" element={<Questions />} />
             <Route path="lokasi" element={<Lokasi />} /><Route path="biaya" element={<Biaya />} /><Route path="jadwal" element={<Jadwal />} /><Route path="persiapan" element={<Persiapan />} />
             <Route path="perawatan" element={<Perawatan />} /><Route path="atur-lagi" element={<AturLagi />} /><Route path="keluarga" element={<Keluarga />} /><Route path="pendamping" element={<Pendamping />} /><Route path="lanjut" element={<Lanjut />} />
-            <Route path="dokter" element={<Everyday.Doctors />} /><Route path="buat-janji" element={<Everyday.Book />} /><Route path="layanan" element={<Everyday.Services />} /><Route path="layanan/mcu" element={<Everyday.Mcu />} /><Route path="artikel/:id" element={<Everyday.Article />} />
+            <Route path="dokter" element={<Everyday.Doctors />} /><Route path="buat-janji" element={<Everyday.Book />} /><Route path="layanan" element={<Everyday.Services />} /><Route path="layanan/mcu" element={<Everyday.Mcu />} /><Route path="artikel" element={<Everyday.Articles />} /><Route path="artikel/:id" element={<Everyday.Article />} />
+            <Route path="kesehatan" element={<HealthTracker />} /><Route path="bmi" element={<Bmi />} /><Route path="poin" element={<Points />} />
             <Route path="pesan" element={<Everyday.Chat />} /><Route path="tanya" element={<Everyday.Faq />} /><Route path="tanda-bahaya" element={<Everyday.Danger />} />
             <Route path="*" element={<Everyday.NotFound />} />
           </Route>

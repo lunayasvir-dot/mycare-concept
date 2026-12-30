@@ -1,16 +1,16 @@
-import { Bell, BookOpen, CalendarDays, Car, ChevronRight, Footprints, HeartHandshake, MoonStar, Phone, Users, WifiOff } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Bell, CalendarDays, Car, ChevronRight, HeartHandshake, Phone, Star, Users, WifiOff } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { Logo } from '@/brand/Logo';
 import { dateOf, has } from '@/core/clock';
 import { followUpDay, nextStep, nextVisit } from '@/core/nextStep';
-import { usePerson, useStore } from '@/core/store';
-import { articles } from '@/data/articles';
+import { usePerson } from '@/core/store';
 import { useDate, useT, type CopyKey } from '@/data/copy';
+import { ArticleCards } from '@/features/booking/Articles';
+import { Dial, TrackerCard } from '@/features/health/Health';
 import { DuoIcon, PassportArt, SproutArt } from '@/ui/art';
 import { ClockRing } from '@/ui/ClockRing';
-import { Card, Enter, LinkButton, Row, Rows, SampleTag } from '@/ui/kit';
+import { Card, Enter, LinkButton, Row, SampleTag } from '@/ui/kit';
 import { holderLabel, siteKey } from '@/ui/labels';
 import { useOnline } from '@/ui/useOnline';
 import { useUI } from '@/ui/uiStore';
@@ -32,11 +32,9 @@ function Header() {
     : <p className="text-soft">{t('home.noBell')}</p>);
   return (
     <header className="on-blue relative shrink-0 overflow-hidden bg-app-blue px-5 pt-4 pb-14 text-white">
-      <svg viewBox="0 0 390 60" preserveAspectRatio="none" className="absolute inset-x-0 top-1 h-16 w-full" aria-hidden>
-        <motion.path d="M206 32h34l7-6 7 12 9-25 10 33 7-14h110" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="2" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: 'easeInOut' }} />
-      </svg>
+      <svg viewBox="0 0 390 170" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden><path d="M390 0v170H150C260 150 350 90 390 0Z" fill="#0066ac" opacity=".55" /></svg>
       <div className="relative flex items-center justify-between">
-        <Logo on="blue" />
+        <Logo name="mycare" />
         <button type="button" onClick={bell} aria-label={`${t('home.bell')} (${events.length})`} className="relative grid size-11 place-items-center rounded-full hover:bg-white/15">
           <Bell className="size-6" />{events.length > 0 && <span className="absolute top-2 right-2.5 size-2.5 rounded-full bg-white ring-2 ring-app-blue" />}
         </button>
@@ -122,12 +120,12 @@ function Offline() {
   );
 }
 
-export function EmergencyBar() {
+export function EmergencyBar({ docked }: { docked?: boolean }) {
   const t = useT();
   const open = useUI((s) => s.open);
   return (
-    <button type="button" onClick={() => open(t('emergency'), <><p>{t('emergencyBody')}</p><p className="text-2xl font-bold">150990</p></>)} className="flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-emergency px-4 font-semibold text-white hover:bg-[#b23330]">
-      <Phone aria-hidden className="size-5" />{t('emergency')}
+    <button type="button" onClick={() => open(t('emergency'), <><p>{t('emergencyBody')}</p><p className="text-2xl font-bold">150990</p></>)} className={`on-blue flex min-h-13 w-full items-center gap-2.5 bg-emergency px-5 font-semibold text-white hover:bg-[#b23330] ${docked ? 'shrink-0 rounded-t-2xl focus-visible:-outline-offset-4' : 'rounded-xl'}`}>
+      <Phone aria-hidden className="size-5" /><span className="flex-1 text-left">{t('emergency')}</span><ChevronRight aria-hidden className="size-5" />
     </button>
   );
 }
@@ -137,35 +135,35 @@ const shortcuts = [['mcu', '/app/layanan/mcu'], ['doctor', '/app/dokter'], ['boo
 export function Home() {
   const t = useT();
   const { view } = usePerson();
-  const lang = useStore((s) => s.lang);
   const online = useOnline();
   useEffect(() => { document.title = `${t('home')} · MyCare`; });
   return (
-    <div className="h-full overflow-x-hidden overflow-y-auto bg-paper" tabIndex={0} role="region" aria-label={t('home')}>
-      <Header />
-      <div className="relative -mt-9 space-y-6 px-4 pb-8">
-        <Enter>{view ? <Today /> : <Doors />}</Enter>
-        {!online && <Offline />}
-        <section aria-label={t('home.services')} className="grid grid-cols-4 gap-2">
-          {shortcuts.map(([k, to]) => (
-            <Link key={k} to={to} className="flex flex-col items-center gap-1.5 rounded-xl py-1 text-center text-sm leading-tight font-medium hover:text-brand-blue">
-              <span className="grid size-14 place-items-center rounded-2xl bg-white shadow-card hairline"><DuoIcon name={k} /></span>{t(`svc.${k}`)}
-            </Link>
-          ))}
-        </section>
-        <EmergencyBar />
-        <section>
-          <h2 className="mb-2 text-lg font-bold">{t('home.articles')}</h2>
-          <Rows>{articles.map((a) => <Row key={a.id} icon={BookOpen} title={a.title[lang]} body={a.minutes[lang]} to={`/app/artikel/${a.id}`} />)}</Rows>
-        </section>
-        <section>
-          <div className="mb-2 flex items-center justify-between"><h2 className="text-lg font-bold">{t('home.personal')}</h2><SampleTag /></div>
-          <div className="grid grid-cols-2 gap-3">
-            <Card><Footprints aria-hidden className="mb-2 size-6 text-brand-blue" /><p className="text-xl font-bold tabular-nums">{lang === 'id' ? '4.210' : '4,210'}</p><p className="text-soft">{t('home.steps')}</p></Card>
-            <Card><MoonStar aria-hidden className="mb-2 size-6 text-brand-blue" /><p className="text-xl font-bold">{t('home.hours')}</p><p className="text-soft">{t('home.sleep')}</p></Card>
-          </div>
-        </section>
+    <div className="flex h-full flex-col bg-paper">
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto focus-visible:-outline-offset-3" tabIndex={0} role="region" aria-label={t('home')}>
+        <Header />
+        <div className="relative -mt-9 space-y-6 px-4 pb-8">
+          <section aria-label={t('home.services')} className="grid grid-cols-4 gap-1 rounded-xl bg-white px-2 py-4 shadow-card hairline">
+            {shortcuts.map(([k, to]) => (
+              <Link key={k} to={to} className="flex flex-col items-center gap-1.5 rounded-lg text-center text-[0.8125rem] leading-tight font-medium hover:text-brand-blue">
+                <span className="grid size-13 place-items-center rounded-full bg-sky-tint"><DuoIcon name={k} /></span>{t(`svc.${k}`)}
+              </Link>
+            ))}
+          </section>
+          {!online && <Offline />}
+          <Enter>{view ? <Today /> : <Doors />}</Enter>
+          <section>
+            <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-bold">{t('home.articles')}</h2><Link to="/app/artikel" className="flex min-h-11 shrink-0 items-center font-semibold text-brand-blue">{t('x.seeAll')}</Link></div>
+            <ArticleCards />
+          </section>
+          <section className="space-y-3">
+            <div className="flex items-center justify-between"><h2 className="text-lg font-bold">{t('home.personal')}</h2><SampleTag /></div>
+            <TrackerCard />
+            <Link to="/app/bmi" className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-card hairline hover:bg-paper"><Dial value={22.7} /><span className="min-w-0 flex-1"><span className="block font-bold">{t('b.title')}</span><span className="block text-[0.9375rem] leading-snug text-soft">{t('b.body')}</span></span></Link>
+            {!view && <Card className="!py-1"><Row icon={Star} title={t('pt.title')} body={t('pt.body')} to="/app/poin" /></Card>}
+          </section>
+        </div>
       </div>
+      <EmergencyBar docked />
     </div>
   );
 }

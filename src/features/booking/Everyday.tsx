@@ -1,4 +1,4 @@
-import { BedDouble, Building2, CalendarPlus, CreditCard, FileText, FlaskConical, HeartPulse, House, Languages, Lock, LogOut, Pill, RotateCcw, Search, Send, Stethoscope, Users, Video } from 'lucide-react';
+import { BedDouble, Building2, CalendarPlus, Check, ChevronDown, CreditCard, FileText, FlaskConical, HeartPulse, History as HistoryIcon, House, Languages, Lock, LogOut, Pill, RotateCcw, Search, Send, Star, Stethoscope, Users, Video } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { dateOf, has, resultOpen } from '@/core/clock';
@@ -8,10 +8,12 @@ import type { Payment } from '@/core/types';
 import { articles } from '@/data/articles';
 import { useDate, useT, type CopyKey } from '@/data/copy';
 import { doctors, profile } from '@/data/people';
+import { ArticleCards } from './Articles';
 import { Bubble } from '@/features/companion/Pendamping';
 import { EmergencyBar } from '@/features/home/Home';
 import { Empty } from '@/features/passport/Passport';
 import { Button, Card, Choice, LinkButton, Note, Row, Rows, SampleTag, Sheet, Switch, useOutside } from '@/ui/kit';
+import { HospitalArt, SceneArt } from '@/ui/art';
 import { siteKey } from '@/ui/labels';
 import { Screen } from '@/ui/Screen';
 import { useUI } from '@/ui/uiStore';
@@ -29,6 +31,7 @@ export function Doctors() {
   );
 }
 
+const packs = ['x.mcu1', 'x.mcu2'] as const;
 const slots = [[1, '09.00'], [2, '10.30'], [3, '14.00']] as const;
 /** The clinic is closed on Sundays, so those days move to Monday or later. */
 const openDays = (today: number) => slots.map(([d]) => today + d + ([0, 1, 2].some((k) => k < d && (today + k + 1) % 7 === 6) ? 1 : 0));
@@ -38,21 +41,23 @@ export function Book() {
   const p = usePerson();
   const patch = useStore((s) => s.patch);
   const [params] = useSearchParams();
+  const pack = packs.find((x) => x === params.get('paket'));
+  const place: CopyKey = params.get('rs') === 'siteBogor' ? 'siteBogor' : 'siteJaksel';
   const [doc, setDoc] = useState(params.get('dokter') ?? '');
   const [when, setWhen] = useState('');
   const [saved, setSaved] = useState(false);
   const today = p.view?.day ?? 0;
   const days = openDays(today);
   const save = () => {
-    const d = doctors.find((x) => x.id === doc)!;
+    const d = doctors.find((x) => x.id === doc);
     const time = slots[Number(when)][1];
-    patch(p.id, (s) => ({ appointments: [...s.appointments, { id: `a${Date.now()}`, titleKey: 'x.consult', doctor: d.name, place: t(d.place), day: days[Number(when)], time }] }));
+    patch(p.id, (s) => ({ appointments: [...s.appointments, { id: `a${Date.now()}`, titleKey: pack ?? 'x.consult', doctor: pack ? undefined : d!.name, place: t(pack ? place : d!.place), day: days[Number(when)], time }] }));
     setSaved(true);
   };
   if (saved) return <Screen title={t('x.bookTitle')} footer={<LinkButton to="/app/janji">{t('x.toVisits')}</LinkButton>}><Card tone="green"><h2 className="text-xl font-bold text-green-text">{t('x.booked')}</h2></Card></Screen>;
   return (
-    <Screen title={t('x.bookTitle')} footer={<Button disabled={!doc || !when} onClick={save}>{t('x.book')}</Button>}>
-      <fieldset className="space-y-2.5"><legend className="mb-3 text-lg font-bold">{t('x.withWho')}</legend>{doctors.map((d) => <Choice key={d.id} name="doc" label={d.name} body={t(d.field)} checked={doc === d.id} onChange={() => setDoc(d.id)} />)}</fieldset>
+    <Screen title={t('x.bookTitle')} footer={<Button disabled={!(pack || doc) || !when} onClick={save}>{t('x.book')}</Button>}>
+      {pack ? <Card tone="sky"><p className="text-lg font-bold">{t(pack)}</p><p>{t(place)}</p></Card> : <fieldset className="space-y-2.5"><legend className="mb-3 text-lg font-bold">{t('x.withWho')}</legend>{doctors.map((d) => <Choice key={d.id} name="doc" label={d.name} body={t(d.field)} checked={doc === d.id} onChange={() => setDoc(d.id)} />)}</fieldset>}
       <fieldset className="space-y-2.5"><legend className="mb-3 text-lg font-bold">{t('x.whenQ')}</legend>{slots.map(([, h], i) => <Choice key={i} name="when" label={`${date(dateOf(days[i]), true)}, ${h}`} checked={when === String(i)} onChange={() => setWhen(String(i))} />)}</fieldset>
     </Screen>
   );
@@ -84,12 +89,18 @@ export function History() {
   const t = useT();
   const date = useDate();
   const p = usePerson();
-  const outside = useOutside();
+  const nav = useNavigate();
+  const patch = useStore((s) => s.patch);
+  const open = useUI((s) => s.open);
+  const lab = (k: 'x.labA' | 'x.labB') => () => open(t(k), <p>{t('x.labBody')}</p>);
+  const stored = <span className="mt-0.5 flex items-center gap-1 text-sm font-medium text-green-text"><Check aria-hidden className="size-4" />{t('x.stored')}</span>;
+  const missing = () => { const id = Date.now(); patch(p.id, (s) => ({ messages: [...s.messages, { id: `m${id}`, from: 'me' as const, text: t('x.keepMsg') }, { id: `r${id}`, from: 'ayu' as const, text: t('x.keepReply') }].slice(-40) })); nav('/app/pesan'); };
   const waiting = has(p.events, 'diagnosisConfirmed') && !resultOpen(p.events);
   return (
     <Screen title={t('x.hist')} back={false}>
       {p.docs.length > 0 && <section><h2 className="mb-2 text-lg font-bold">{t('x.docs')}</h2><Rows>{p.docs.map((d) => <Row key={d} icon={waiting ? Lock : FileText} title={t(`d.${d}` as CopyKey)} body={waiting ? t('x.hidden') : undefined} to="/app/passport/diagnosis" />)}</Rows></section>}
-      <section><div className="mb-2 flex items-center justify-between"><h2 className="text-lg font-bold">{t('x.labs')}</h2><SampleTag /></div><Rows><Row icon={FlaskConical} title={t('x.labA')} body={date(new Date(2026, 10, 12), true)} onClick={() => outside('x.labBody')} /><Row icon={FlaskConical} title={t('x.labB')} body={date(new Date(2026, 7, 20), true)} onClick={() => outside('x.labBody')} /></Rows></section>
+      <section><div className="mb-2 flex items-center justify-between"><h2 className="text-lg font-bold">{t('x.labs')}</h2><SampleTag /></div><Rows><Row icon={FlaskConical} title={t('x.labA')} body={<>{date(new Date(2026, 10, 12), true)}{stored}</>} onClick={lab('x.labA')} /><Row icon={FlaskConical} title={t('x.labB')} body={<>{date(new Date(2026, 7, 20), true)}{stored}</>} onClick={lab('x.labB')} /></Rows></section>
+      <Card tone="green"><p className="flex items-center gap-2 font-bold text-green-text"><HistoryIcon aria-hidden className="size-5" />{t('x.keepT')}</p><p className="mt-1">{t('x.keepB')}</p><button type="button" onClick={missing} className="min-h-11 text-left font-semibold text-green-text underline underline-offset-4">{t('x.keepAsk')}</button></Card>
       <section><h2 className="mb-2 text-lg font-bold">{t('x.past')}</h2>{p.events.length ? <ol className="divide-y divide-line">{[...p.events].reverse().map((e) => <li key={e.id} className="flex gap-3 py-3"><span className="w-16 shrink-0 font-semibold text-brand-blue">{t('dayN', { n: e.day })}</span>{t(`nt.${e.stage}`)}</li>)}</ol> : <p className="text-soft">{t('x.noPast')}</p>}</section>
     </Screen>
   );
@@ -102,14 +113,24 @@ export function Services() {
 }
 export function Mcu() {
   const t = useT();
-  return <Screen title={t('svc.mcu')}><p className="text-lg">{t('x.mcuB')}</p><Rows>{(['x.mcu1', 'x.mcu2'] as const).map((k) => <Row key={k} icon={HeartPulse} title={t(k)} body={t('x.price')} to="/app/buat-janji?dokter=andi" />)}</Rows></Screen>;
+  const [site, setSite] = useState<'siteJaksel' | 'siteBogor'>('siteJaksel');
+  const [pick, setPick] = useState(false);
+  return (
+    <Screen title={t('svc.mcu')} kicker={<></>}>
+      <Card className="flex items-center gap-4"><HospitalArt /><div className="min-w-0 flex-1"><p className="leading-snug font-bold">{t(site)}</p><button type="button" onClick={() => setPick(true)} className="mt-2.5 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg px-2 text-sm leading-tight font-semibold text-brand-blue ring-1 ring-brand-blue ring-inset hover:bg-sky-tint">{t('x.changeHosp')}<ChevronDown aria-hidden className="size-4 shrink-0" /></button></div></Card>
+      <section><h2 className="mb-3 font-semibold text-soft">{t('x.viaApp')}</h2>
+        <ul className="grid grid-cols-2 gap-3">{packs.map((k, i) => <li key={k} className="flex flex-col overflow-hidden rounded-xl bg-white shadow-card hairline"><SceneArt name={i ? 'man' : 'visit'} className="block h-28 w-full" /><div className="flex flex-1 flex-col p-3"><p className="leading-snug font-bold">{t(k)}</p><p className="mt-1 mb-3 text-sm text-soft">{t('x.price')}</p><Link to={`/app/buat-janji?paket=${k}&rs=${site}`} aria-label={`${t('x.bookShort')} ${t(k)}`} className="mt-auto flex min-h-11 items-center justify-center gap-2 rounded-lg bg-button-green font-semibold text-white hover:bg-green-text">{t('x.bookShort')}<CalendarPlus aria-hidden className="size-4" /></Link></div></li>)}</ul></section>
+      <Sheet open={pick} onClose={() => setPick(false)} title={t('x.changeHosp')}>{(['siteJaksel', 'siteBogor'] as const).map((k) => <Choice key={k} name="mcu-site" label={t(k)} checked={site === k} onChange={() => { setSite(k); setPick(false); }} />)}</Sheet>
+    </Screen>
+  );
 }
+export const Articles = () => <Screen title={useT()('home.articles')}><ArticleCards list /></Screen>;
 export function Article() {
   const t = useT();
   const lang = useStore((s) => s.lang);
   const a = articles.find((x) => x.id === useParams().id);
   if (!a) return <NotFound />;
-  return <Screen title={t('home.articles')}><h2 className="text-2xl font-bold">{a.title[lang]}</h2>{a.body[lang].map((x) => <p key={x} className="text-lg leading-relaxed">{x}</p>)}<Note k="reviewNote" /></Screen>;
+  return <Screen title={t('home.articles')}><SceneArt name={a.art} className="block h-44 w-full rounded-xl" /><h2 className="text-2xl font-bold">{a.title[lang]}</h2>{a.body[lang].map((x) => <p key={x} className="text-lg leading-relaxed">{x}</p>)}<Note k="reviewNote" /></Screen>;
 }
 export function NotFound() {
   const t = useT();
@@ -132,6 +153,7 @@ export function Profile() {
         <Row icon={Users} tone="green" title={t('x.family')} body={t('x.familyB')} to="/app/keluarga" />
         <Row icon={CreditCard} title={t('x.pay')} body={t(`c.${p.payment}`)} onClick={() => setPay(true)} />
         <Row icon={Building2} title={t('x.hospital')} body={p.view && p.view.site !== 'online' ? t(siteKey[p.view.site]) : undefined} to="/app/lokasi" />
+        <Row icon={Star} title={t('pt.title')} body={t('pt.body')} to="/app/poin" />
         <Row icon={Lock} title={t('x.privacy')} body={t('x.privacyB')} onClick={() => open(t('x.privacy'), <p>{t('x.privacyFull')}</p>)} />
       </Rows>
       <Rows><div className="flex min-h-14 items-center gap-3 py-2"><Languages aria-hidden className="size-6 text-brand-blue" /><span className="flex-1 font-semibold">{t('x.lang')}</span><LangSwitch /></div><Switch label={t('x.large')} body={t('x.largeB')} on={largeText} onChange={(v) => set({ largeText: v })} /></Rows>

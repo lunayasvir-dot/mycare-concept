@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { watch } from './helpers';
 
-const pages = ['', '/perjalanan', '/janji', '/riwayat', '/profil', '/kenal', '/kenapa-percaya', '/mulai', '/periksa-pertama', '/passport/status', '/passport/diagnosis', '/passport/keputusan', '/passport/biaya', '/passport/stempel', '/berkas', '/rapat-dokter', '/pertanyaan', '/lokasi', '/biaya', '/jadwal', '/persiapan', '/perawatan', '/atur-lagi', '/keluarga', '/pendamping', '/lanjut', '/dokter', '/buat-janji', '/layanan', '/layanan/mcu', '/artikel/kenali-tubuh', '/pesan', '/tanya', '/tanda-bahaya'].map((p) => `/app${p}`).concat('/', '/nadia', '/meja', '/rapat', '/demo/7');
+const pages = ['', '/perjalanan', '/janji', '/riwayat', '/profil', '/kenal', '/kenapa-percaya', '/mulai', '/periksa-pertama', '/passport/status', '/passport/diagnosis', '/passport/keputusan', '/passport/biaya', '/passport/stempel', '/berkas', '/rapat-dokter', '/pertanyaan', '/lokasi', '/biaya', '/jadwal', '/persiapan', '/perawatan', '/atur-lagi', '/keluarga', '/pendamping', '/lanjut', '/dokter', '/buat-janji', '/layanan', '/layanan/mcu', '/artikel', '/artikel/kenali-tubuh', '/kesehatan', '/bmi', '/poin', '/buat-janji?paket=x.mcu1', '/pesan', '/tanya', '/tanda-bahaya'].map((p) => `/app${p}`).concat('/', '/nadia', '/meja', '/rapat', '/demo/7');
 const setups = [
   { name: 'phone 360, Indonesian, large text', w: 360, h: 740, lang: 'id', large: true, scene: 8 },
   { name: 'phone 390, English', w: 390, h: 844, lang: 'en', large: false, scene: 6 },

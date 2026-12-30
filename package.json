@@ -11,7 +11,8 @@
     "e2e": "npm run build && playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/poppins": "^6.0.0",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "react": "^19.3.1",

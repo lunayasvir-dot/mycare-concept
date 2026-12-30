@@ -41,9 +41,9 @@ export function Screen({ title, chapter, children, footer, back = true, onBack, 
     <div className="flex h-full min-h-0 flex-col">
       <header className="shrink-0 bg-white shadow-[0_1px_0_var(--color-line)]">
         <div className="flex min-h-14 items-center gap-1 px-2.5">
-          {back ? <button type="button" onClick={goBack} aria-label={t('back')} className="grid size-11 shrink-0 place-items-center rounded-full text-brand-blue hover:bg-sky-tint"><ArrowLeft className="size-6" /></button> : <span className="w-2.5" />}
-          <h1 ref={h} tabIndex={-1} className="min-w-0 flex-1 py-2 text-lg leading-tight font-bold">{title}</h1>
-          <button type="button" onClick={() => setHelp(true)} className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-[0.9375rem] font-semibold text-brand-blue hover:bg-sky-tint"><LifeBuoy aria-hidden className="size-5" />{t('help')}</button>
+          <span className="flex w-16 shrink-0">{back && <button type="button" onClick={goBack} aria-label={t('back')} className="grid size-11 place-items-center rounded-full hover:bg-sky-tint"><ArrowLeft className="size-6" /></button>}</span>
+          <h1 ref={h} tabIndex={-1} className="min-w-0 flex-1 py-2 text-center text-lg leading-tight font-bold">{title}</h1>
+          <button type="button" onClick={() => setHelp(true)} className="flex min-h-11 w-16 shrink-0 flex-col items-center justify-center rounded-lg text-[0.6875rem] leading-tight font-semibold text-brand-blue hover:bg-sky-tint"><LifeBuoy aria-hidden className="size-5" />{t('help')}</button>
         </div>
         {kicker ?? <CaseLine chapter={chapter} />}
       </header>

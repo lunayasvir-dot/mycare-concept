@@ -25,7 +25,7 @@ export function LinkButton({ to, kind = 'primary', wide = true, className = '', 
 
 export function Card({ children, className = '', tone = 'white' }: { children: ReactNode; className?: string; tone?: 'white' | 'sky' | 'green' | 'amber' | 'grey' }) {
   const t = { white: 'bg-white hairline shadow-card', sky: 'bg-sky-tint', green: 'bg-green-tint', amber: 'bg-amber-tint', grey: 'bg-[#eef2f6]' }[tone];
-  return <div className={`rounded-2xl p-4 ${t} ${className}`}>{children}</div>;
+  return <div className={`rounded-xl p-4 ${t} ${className}`}>{children}</div>;
 }
 
 export function Tag({ children, tone = 'grey' }: { children: ReactNode; tone?: 'grey' | 'blue' | 'green' | 'amber' | 'red' }) {
