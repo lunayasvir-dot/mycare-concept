@@ -98,7 +98,7 @@ export function Bmi() {
     <label className="block font-semibold">{label}<input inputMode="numeric" maxLength={3} value={v} onChange={(e) => set(e.target.value.replace(/\D/g, ''))} className="mt-1.5 block min-h-12 w-full rounded-xl bg-white px-4 text-lg font-normal tabular-nums ring-1 ring-[#8896a4] ring-inset" /></label>
   );
   return (
-    <Screen title={t('b.title')} kicker={<></>}>
+    <Screen title={t('bmi.title')} kicker={<></>}>
       <p className="text-soft">{t('b.body')}</p>
       <div className="grid grid-cols-2 items-end gap-3">{field(t('b.h'), h, setH)}{field(t('b.w'), w, setW)}</div>
       <Card className="flex flex-col items-center !py-6" ><Dial value={ok ? value : 15} className="w-52" /><div aria-live="polite" className="text-center">{ok ? <><p className="mt-3 text-soft">{t('b.yours')}</p><p className="text-4xl font-bold tabular-nums">{value.toLocaleString(lang === 'id' ? 'id-ID' : 'en-GB', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</p></> : <p className="mt-3">{t('b.err')}</p>}</div></Card>

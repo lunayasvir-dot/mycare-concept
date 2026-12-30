@@ -158,7 +158,7 @@ export function Home() {
           <section className="space-y-3">
             <div className="flex items-center justify-between"><h2 className="text-lg font-bold">{t('home.personal')}</h2><SampleTag /></div>
             <TrackerCard />
-            <Link to="/app/bmi" className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-card hairline hover:bg-paper"><Dial value={22.7} /><span className="min-w-0 flex-1"><span className="block font-bold">{t('b.title')}</span><span className="block text-[0.9375rem] leading-snug text-soft">{t('b.body')}</span></span></Link>
+            <Link to="/app/bmi" className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-card hairline hover:bg-paper"><Dial value={22.7} /><span className="min-w-0 flex-1"><span className="block font-bold">{t('bmi.title')}</span><span className="block text-[0.9375rem] leading-snug text-soft">{t('b.body')}</span></span></Link>
             {!view && <Card className="!py-1"><Row icon={Star} title={t('pt.title')} body={t('pt.body')} to="/app/poin" /></Card>}
           </section>
         </div>

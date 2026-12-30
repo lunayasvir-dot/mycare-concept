@@ -13,6 +13,10 @@ describe('copy', () => {
     const vars = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
     for (const [k, [id, en]] of all) { expect(id && en, k).toBeTruthy(); expect(vars(id), k).toEqual(vars(en)); }
   });
+  it('never uses the same key in two files', () => {
+    const seen = files('src/data/copy').flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/(?:^|[\s,{])'?([\w.]+)'?: \['/g)].map((m) => m[1]));
+    expect(seen.filter((k, i) => seen.indexOf(k) !== i)).toEqual([]);
+  });
   it('makes no claims, names no amounts and uses no internal words', () => {
     const bad = /\bRp\b|\bIDR\b|terbaik|nomor satu|\bbest\b(?! discussed)|number one|pillar|\bgaps?\b|framework|pilar/i;
     for (const [k, v] of all) for (const s of v) expect(bad.test(s), `${k}: ${s}`).toBe(false);

@@ -19,6 +19,7 @@ npm run dev      # http://localhost:5173
 | `npm run build` | Cek tipe, lalu buat file statis di `dist/` |
 | `npm run preview` | Buka hasil build di http://localhost:4173 |
 | `npm test` | Tes jam perawatan, isi teks, dan peta |
+| `npm run media` | Buat ulang video dan gambar panduan dari layar asli, saat `npm run dev` jalan |
 | `npm run e2e` | Tes alur di browser, memakai Chrome yang terpasang (`PW_CHANNEL=msedge` untuk Edge) |
 
 ## Logo
@@ -54,6 +55,8 @@ Hasil build adalah situs statis. Di Vercel atau Netlify: hubungkan repositori, p
 | 10 | Setelah selesai, lalu apa? |
 
 Alurnya mengikuti satu keluarga: Maya mencoba Kenal Dulu, bercerita kepada bibinya Rina, lalu kita ikut Rina sampai perawatannya selesai. Halaman awal juga membuka setiap bagian secara langsung.
+
+Di bawahnya ada panduan untuk pasien dan keluarga: video 48 detik tanpa suara (Indonesia dan Inggris), gambaran umum, cara pakai, dan daftar fitur. Teks video berasal dari `src/data/copy/guide.ts`. Jika teks atau tampilan layar berubah, jalankan `npm run media`.
 
 ## Fitur MyCare yang dipertahankan
 

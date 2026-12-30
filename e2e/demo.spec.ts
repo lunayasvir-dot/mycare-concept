@@ -6,7 +6,7 @@ const see = ['Pertanyaan 1 dari 5', 'Perawatan ini untuk siapa?', 'Pemeriksaan b
 test('the tour runs from the first scene to the last with the keyboard', async ({ page }) => {
   const quiet = watch(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /Mulai demo/ }).click();
+  await page.getByRole('button', { name: /Mulai demo/ }).first().click();
   for (let n = 1; n <= 10; n++) {
     await expect(page).toHaveURL(new RegExp(`/demo/${n}$`));
     await expect(page.getByText(see[n - 1]).first()).toBeVisible();

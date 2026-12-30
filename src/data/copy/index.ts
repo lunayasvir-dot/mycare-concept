@@ -2,12 +2,13 @@ import { useStore } from '@/core/store';
 import { care } from './care';
 import { common } from './common';
 import { everyday } from './everyday';
+import { guide } from './guide';
 import { journey } from './journey';
 import { team } from './team';
 import { tour } from './tour';
 
 /** Every text is a pair: Indonesian first, English second. */
-export const copy = { ...common, ...journey, ...care, ...everyday, ...team, ...tour } as const;
+export const copy = { ...common, ...journey, ...care, ...everyday, ...team, ...tour, ...guide } as const;
 export type CopyKey = keyof typeof copy;
 export type Vars = Record<string, string | number>;
 
