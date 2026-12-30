@@ -8,15 +8,15 @@ test('the start page explains the app with a video and steps for patients and fa
   await page.getByRole('button', { name: 'Putar video' }).click();
   const time = () => page.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime);
   await expect.poll(time).toBeGreaterThan(0.5);
-  const five = page.getByRole('button', { name: /Ajak keluarga membantu/ });
+  const five = page.getByRole('button', { name: /Keluarga ikut, Anda yang atur/ });
   await five.click();
   await expect(five).toHaveAttribute('aria-current', 'step');
   await expect.poll(time).toBeGreaterThan(27);
   await page.locator('video').evaluate((v: HTMLVideoElement) => v.pause());
   await page.getByRole('button', { name: 'Saya keluarga' }).click();
-  await expect(page.getByText('Ambil satu tugas')).toBeVisible();
+  await expect(page.getByText('Ambil satu tugas', { exact: false })).toBeVisible();
   for (const img of await page.locator('ol img').all()) { await img.scrollIntoViewIfNeeded(); await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0); }
-  await page.getByRole('button', { name: 'Coba sebagai Nadia' }).click();
+  await page.getByRole('button', { name: 'Coba jadi Nadia' }).click();
   await expect(page.getByTestId('nadia-holder')).toBeVisible();
   quiet();
 });

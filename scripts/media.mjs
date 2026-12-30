@@ -76,6 +76,8 @@ async function draw({ lang, images, onPage, video }) {
   const g = canvas.getContext('2d'); g.imageSmoothingQuality = 'high';
   const ease = (x) => { const v = Math.min(1, Math.max(0, x)); return 1 - (1 - v) ** 3; };
   const wrap = (text, x, y, width, line, align = 'left') => { g.textAlign = align; let row = ''; for (const w of text.split(' ')) { const next = row ? `${row} ${w}` : w; if (g.measureText(next).width > width && row) { g.fillText(row, x, y); y += line; row = w; } else row = next; } g.fillText(row, x, y); return y + line; };
+  /** A title that does not fit on one line breaks at its comma. */
+  const title = (text, x, y, width, line) => { const at = text.indexOf(', '); return at > 0 && g.measureText(text).width > width ? wrap(text.slice(at + 2), x, wrap(text.slice(0, at + 1), x, y, width, line), width, line) : wrap(text, x, y, width, line); };
   const curve = () => { g.fillStyle = '#8FD3A2'; g.beginPath(); g.moveTo(W, 700); g.bezierCurveTo(W - 60, 880, W - 190, 1000, W - 420, H); g.lineTo(W, H); g.fill(); g.fillStyle = '#0079CA'; g.beginPath(); g.moveTo(W, 780); g.bezierCurveTo(W - 90, 950, W - 260, 1040, W - 560, H); g.lineTo(W, H); g.fill(); };
   const count = scenes.length - 2;
 
@@ -96,7 +98,7 @@ async function draw({ lang, images, onPage, video }) {
     g.fillStyle = '#00843F'; g.beginPath(); g.arc(x + 38, 350 + up, 38, 0, 7); g.fill();
     g.fillStyle = '#fff'; g.font = '600 38px "Inter Variable"'; g.textAlign = 'center'; g.fillText(String(scene.n), x + 38, 364 + up);
     g.fillStyle = '#0066AC'; g.font = '600 72px Poppins';
-    const y = wrap(t(`g.v${scene.n}`), x, 480 + up, 900, 88);
+    const y = title(t(`g.v${scene.n}`), x, 480 + up, 900, 88);
     g.fillStyle = '#1f2933'; g.font = '400 38px "Inter Variable"'; wrap(t(`g.v${scene.n}b`), x, y + 4, 830, 56);
     g.globalAlpha = 1;
     if (!cover) for (let i = 1; i <= count; i++) { g.fillStyle = i <= scene.n ? '#00843F' : '#dbe5ee'; g.beginPath(); g.roundRect(x + (i - 1) * 92, 900, 80, 8, 4); g.fill(); }
